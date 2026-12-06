@@ -1,5 +1,5 @@
 use std::{
-    collections::{HashMap, HashSet},
+    collections::{BTreeMap, HashMap, HashSet},
     fs,
     path::Path,
     sync::Arc,
@@ -173,6 +173,17 @@ impl Dbert {
             cls,
             sep,
         })
+    }
+
+    /// Returns the model's supported word surfaces in sorted order, with candidate readings in model label order.
+    pub fn supported_words(&self) -> BTreeMap<&str, Vec<&str>> {
+        let mut words = BTreeMap::<_, Vec<_>>::new();
+        for label in &self.labels {
+            if let Some((surface, kana)) = label.split_once(':') {
+                words.entry(surface).or_default().push(kana);
+            }
+        }
+        words
     }
 
     /// Returns one token per WordPiece, without the `##` continuation prefix.

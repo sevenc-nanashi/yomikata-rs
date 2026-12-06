@@ -24,6 +24,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 入力は正規化・分割済みの単語の表層形です。
 
+読み分け対象の単語と読みの候補は `reader.supported_words()` で取得できます。
+
 ## Feature と外部モデルの読み込み
 
 Cargo feature でビルド時に同梱するモデルを切り替えられます。
